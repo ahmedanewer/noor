@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور · مساعد المذاكرة</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231E7A63'/%3E%3Cpath d='M9 23V9h3.2l7.6 9.4V9H23v14h-3.1L12.2 13.5V23H9z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============================ login ============================ -->
+<div id="login">
+  <section class="brand-side">
+    <div class="brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 11h5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">نور</div>
+        <div class="logo-sub">مساعد المذاكرة من كتابك</div>
+      </div>
+    </div>
+
+    <div class="brand-copy">
+      <h1>ارفع كتابك،<br>واسأله <em>بالعربي</em>.</h1>
+      <p>نور يقرأ كتابك أو مذكرتك — حتى لو كانت صوراً ممسوحة — ويجيبك من صفحاتها، ويلخّص الفصل في ملف PDF، ويعمل لك امتحان بإجاباته ورقم صفحة كل إجابة.</p>
+      <div class="steps">
+        <div class="step"><div class="step-dot">١</div><div><b>ارفع الكتاب</b><span>PDF أو صور أو Word، ونور يقرأه ويفهرسه.</span></div></div>
+        <div class="step"><div class="step-dot">٢</div><div><b>اسأل بالعربي</b><span>«لخص الفصل الأول» · «اشرح دي» · «هات أسئلة امتحان».</span></div></div>
+        <div class="step"><div class="step-dot">٣</div><div><b>خد الناتج</b><span>ملخص PDF أو امتحان، وكل إجابة جنبها صفحتها.</span></div></div>
+      </div>
+    </div>
+
+    <div style="color:var(--muted);font-size:12.5px">كتبك خاصة بحسابك، ولا يراها أحد غيرك.</div>
+  </section>
+
+  <section class="form-side">
+    <div class="auth-card">
+      <h2 id="authTitle">تسجيل الدخول</h2>
+      <p class="sub" id="authSub">ادخل على حسابك، أو أنشئ حساباً جديداً في ثانية.</p>
+      <div id="authErr" class="err hidden"></div>
+      <form id="authForm">
+        <div class="field" id="nameField" style="display:none">
+          <label>الاسم</label>
+          <input id="authName" type="text" placeholder="اسمك" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input id="authPass" type="password" placeholder="٦ أحرف على الأقل" autocomplete="current-password" required>
+        </div>
+        <button class="btn wide" id="authBtn" type="submit">دخول</button>
+      </form>
+      <div class="switch-line">
+        <span id="switchText">معندكش حساب؟</span>
+        <button id="switchBtn" type="button">أنشئ حساب</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================ app ============================ -->
+<div id="app" class="hidden">
+  <div id="guestBar" class="guest-bar hidden">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+    <span id="guestBarText">مساحة مؤقتة: كتبك بتتمسح تلقائياً بعد ٦ ساعات.</span>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 11h5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">نور</div>
+      </div>
+    </div>
+    <div class="chip muted" id="ocrChip"><span class="dot"></span> جاهز</div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="settingsBtn" title="الإعدادات">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+    <div class="avatar" id="avatar">؟</div>
+    <button class="icon-btn" id="logoutBtn" title="خروج">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title"><span>كتبك</span><span id="bookCount">0</span></div>
+      <div class="book-list" id="bookList"></div>
+      <button class="btn soft tiny" id="newBookBtn" style="margin-top:4px">+ ارفع كتاباً جديداً</button>
+      <div id="sideNote" style="margin-top:auto;color:var(--muted);font-size:12px;padding:8px 6px;line-height:1.7">
+        كل كتاب تفهرسه نور يبقى خاص بحسابك.
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- library -->
+      <section class="library" id="libraryView">
+        <div class="hero">
+          <h2>ارفع كتابك، واسأله.</h2>
+          <p>نور يقرأ صفحات كتابك ويفهرسها، وبعد كده تطلب منه ملخصاً أو امتحاناً أو شرحاً — وكل إجابة معاها صفحتها في الكتاب.</p>
+          <div class="drop" id="drop">
+            <div class="icon-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            </div>
+            <div class="big">اسحب الملف هنا أو اضغط للاختيار</div>
+            <div class="small">PDF · صور الصفحات (JPG/PNG) · Word — حتى ٢٠٠ ميجا</div>
+            <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.docx,.doc" class="hidden">
+          </div>
+        </div>
+        <div class="section-head"><h3>مكتبتك</h3><span id="libSub">لا يوجد كتب بعد</span></div>
+        <div class="grid" id="libGrid"></div>
+      </section>
+
+      <!-- book -->
+      <section class="library hidden" id="bookView" style="padding:0;display:flex;flex-direction:column">
+        <div class="book-head">
+          <div style="min-width:0">
+            <h2 id="bookTitle">—</h2>
+            <div class="sub" id="bookSub">—</div>
+          </div>
+          <div class="spacer"></div>
+          <span class="chip" id="bookChip"><span class="dot"></span> جاهز</span>
+          <button class="btn ghost tiny" id="backBtn">رجوع للمكتبة</button>
+        </div>
+        <div class="workspace">
+          <div class="thread" id="thread"></div>
+          <aside class="rail">
+            <h5>إجراءات سريعة</h5>
+            <div class="actions">
+              <button class="btn soft tiny" data-act="summary">لخّص فصلاً في PDF</button>
+              <button class="btn soft tiny" data-act="exam">اعمل امتحان بإجاباته</button>
+              <button class="btn ghost tiny" data-act="artifacts">ملفاتي من الكتاب</button>
+            </div>
+            <h5>الفصول</h5>
+            <div class="chapter-list" id="chapterList"></div>
+          </aside>
+        </div>
+        <div class="composer">
+          <div class="quick" id="quick">
+            <button data-q="لخص الفصل الأول">لخص الفصل الأول</button>
+            <button data-q="هات ١٠ أسئلة امتحان على الفصل الأول">أسئلة امتحان</button>
+            <button data-q="اشرح الفصل الأول ببساطة">اشرح الفصل الأول</button>
+          </div>
+          <div class="input-wrap">
+            <textarea id="askInput" rows="1" placeholder="اسأل عن أي حاجة في الكتاب… مثلاً: إيه الفرق اللي بيشرحه الفصل الثاني؟"></textarea>
+            <button class="send" id="sendBtn" title="إرسال">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12L4 4l3 8-3 8z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- page drawer -->
+<div class="drawer hidden" id="drawer">
+  <div class="panel">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <h4 id="drawerTitle">صفحة</h4>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="drawerClose">✕</button>
+    </div>
+    <div class="ptext" id="drawerText"></div>
+  </div>
+</div>
+
+<!-- settings modal -->
+<div class="modal hidden" id="settingsModal">
+  <div class="box">
+    <h3>إعدادات النموذج</h3>
+    <p class="hint">نور يشتغل من غير أي إعداد (إجابات استخراجية من الكتاب). لو حطيت موديل، بيبقى الشرح والملخص والامتحان أحسن بكتير.</p>
+    <div class="seg" id="provSeg">
+      <button data-p="openai" class="on">أي مزوّد متوافق مع OpenAI</button>
+      <button data-p="ollama">Ollama محلي (مجاني)</button>
+    </div>
+    <div class="field"><label>عنوان الـ API</label><input id="setBase" placeholder="https://api.openai.com/v1"></div>
+    <div class="field"><label>اسم الموديل</label><input id="setModel" placeholder="gpt-4o-mini / llama3.1 / qwen2.5 …"></div>
+    <div class="field"><label>مفتاح الـ API (لا يظهر بعد الحفظ)</label><input id="setKey" type="password" placeholder="sk-…"></div>
+    <div id="setMsg" class="hint" style="min-height:20px"></div>
+    <div class="foot">
+      <button class="btn" id="saveSettings">حفظ</button>
+      <button class="btn ghost" id="testSettings">اختبار الاتصال</button>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="closeSettings">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- chapter picker -->
+<div class="modal hidden" id="pickModal">
+  <div class="box">
+    <h3 id="pickTitle">اختر فصلاً</h3>
+    <p class="hint">حدد الفصل اللي تحب نور يشتغل عليه.</p>
+    <div class="chapter-list" id="pickList" style="max-height:46vh;overflow:auto"></div>
+    <div class="foot"><button class="btn ghost" id="pickCancel">إلغاء</button></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

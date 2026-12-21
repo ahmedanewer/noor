@@ -1,0 +1,22 @@
+services:
+  noor:
+    build: .
+    container_name: noor
+    ports:
+      - "8080:8080"
+    volumes:
+      - noor-data:/data
+    environment:
+      # اختياري: أي مزوّد متوافق مع OpenAI. تقدر تسيبه فاضي وتضبطه من داخل التطبيق.
+      LLM_BASE_URL: "https://api.openai.com/v1"
+      LLM_MODEL: ""
+      LLM_API_KEY: ""
+      # لو بتشغل Ollama على نفس الجهاز، شيل علامة # من السطرين دول:
+      # LLM_BASE_URL: "http://host.docker.internal:11434/v1"
+      # LLM_MODEL: "qwen2.5:7b"
+      OCR_LANGS: "ara+eng"
+      INGEST_WORKERS: "1"
+    restart: unless-stopped
+
+volumes:
+  noor-data:

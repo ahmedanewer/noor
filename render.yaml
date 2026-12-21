@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: noor
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: NOOR_GUEST
+        value: "1"
+      - key: DATA_DIR
+        value: /data
